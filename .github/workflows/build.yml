@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: unzip -q trident-util-mod.zip
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - run: |
+          cd trident-util-mod
+          chmod +x gradlew
+          ./gradlew build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Trident-Util-jar
+          path: |
+            trident-util-mod/build/libs/*.jar
+            !trident-util-mod/build/libs/*-sources.jar
